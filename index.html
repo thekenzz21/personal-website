@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>My Personal Web</title>
+
+   <!-- Bootstrap CSS -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+   <!-- AOS Animation -->
+   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+   <!-- Bootstrap Icons -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+   <!-- Custom CSS -->
+   <style>
+       body {
+           scroll-behavior: smooth;
+           background: linear-gradient(135deg, #f8f9fa, #eef2f7);
+       }
+
+       /* Navbar Glass Effect */
+       .custom-navbar {
+           position: sticky;
+           top: 0;
+           z-index: 1000;
+           background: rgba(255, 255, 255, 0.6) !important;
+           backdrop-filter: blur(12px);
+           transition: all 0.4s ease-in-out;
+       }
+
+       .custom-navbar.scrolled {
+           background: rgba(255, 255, 255, 0.95) !important;
+           box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+       }
+
+       /* Link Navbar */
+       .nav-link {
+           position: relative;
+           margin: 0 8px;
+           font-weight: 500;
+           color: #333 !important;
+       }
+
+       /* Underline animation */
+       .nav-link::after {
+           content: "";
+           position: absolute;
+           width: 0;
+           height: 2px;
+           left: 0;
+           bottom: -4px;
+           background: #0d6efd;
+           transition: 0.3s;
+       }
+
+       .nav-link:hover::after,
+       .nav-link.active::after {
+           width: 100%;
+       }
+
+       /* Active Link Color */
+       .nav-link.active {
+           color: #0d6efd !important;
+       }
+
+       /* Artikel hover */
+       .card:hover {
+           transform: translateY(-5px);
+           transition: 0.3s;
+       }
+
+       /* Footer */
+       footer a {
+           color: white;
+           margin: 0 8px;
+           text-decoration: none;
+           font-size: 1.3rem;
+       }
+
+       footer a:hover {
+           color: #0d6efd;
+           transform: scale(1.2);
+           transition: 0.3s;
+       }
+   </style>
+</head>
+
+<body>
+   <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg shadow-sm custom-navbar">
+      <div class="container">
+         <a class="navbar-brand fw-bold fs-4 text-primary" href="#">@Aletra</a>
+         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+         <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+               <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
+               <li class="nav-item"><a class="nav-link" href="#riwayat-pendidikan">Riwayat Pendidikan</a></li>
+               <li class="nav-item"><a class="nav-link" href="#keahlian">Keahlian</a></li>
+               <li class="nav-item"><a class="nav-link" href="#artikel">Artikel</a></li>
+               <li class="nav-item"><a class="nav-link" href="#hubungi-saya">Hubungi Saya</a></li>
+            </ul>
+         </div>
+      </div>
+   </nav>
+
+   <!-- Hero Section -->
+   <section class="my-5">
+      <div class="container py-5">
+         <div class="card border-0 bg-light rounded-5 shadow" data-aos="fade-up">
+            <div class="card-body p-4">
+               <div class="row align-items-center">
+                  <div class="col-md-6">
+                     <h5>Selamat datang di Personal Website</h5>
+                     <h1><b>Muhammad</b> Alfa Kenza</h1>
+                     <p class="mb-0">Siswa Jurusan Rekayasa Perangkat Lunak</p>
+                     <p>SMK Negeri 8 Jember</p>
+                     <h6 class="text-primary"><span id="typing"></span></h6>
+                     <a href="#hubungi-saya" class="btn btn-primary mt-3">Hubungi Saya</a>
+                  </div>
+                  <div class="col-md-6 text-center">
+                     <img src="aku.jpg" class="img-fluid shadow-lg rounded-5" alt="Foto Profile">
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <!-- Pendidikan & Keahlian -->
+   <section class="my-5">
+      <div class="container">
+         <div class="row g-4">
+            <div class="col-md-6" id="riwayat-pendidikan" data-aos="fade-right">
+               <div class="card rounded-4 border-warning shadow">
+                  <div class="card-body p-4">
+                     <h3 class="mb-4">Riwayat Pendidikan</h3>
+                     <div class="card mb-3">
+                        <div class="card-body">
+                           <h5>SMKN 8 Jember</h5>
+                           <p>Jurusan Rekayasa Perangkat Lunak</p>
+                           <small>2024 - sekarang</small>
+                        </div>
+                     </div>
+                     <div class="card">
+                        <div class="card-body">
+                           <h5>MTsN 9 Jember</h5>
+                           <small>2021 - 2024</small>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="col-md-6" id="keahlian" data-aos="fade-left">
+               <div class="card rounded-4 border-primary shadow">
+                  <div class="card-body p-4">
+                     <h3 class="mb-4">Keahlian</h3>
+                     <label>Java</label>
+                     <div class="progress mb-3">
+                        <div class="progress-bar bg-primary" style="width:80%">80%</div>
+                     </div>
+                     <label>HTML/CSS/JavaScript</label>
+                     <div class="progress mb-3">
+                        <div class="progress-bar bg-success" style="width:90%">90%</div>
+                     </div>
+                     <label>Bootstrap</label>
+                     <div class="progress mb-3">
+                        <div class="progress-bar bg-info" style="width:85%">85%</div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <!-- Artikel -->
+   <section id="artikel" class="my-5">
+      <div class="container" data-aos="zoom-in">
+         <h3 class="mb-4 text-center">Artikel</h3>
+         <div class="row g-4">
+            <div class="col-md-4">
+               <div class="card shadow h-100">
+                  <div class="card-body">
+                     <h5>Belajar HTML Dasar</h5>
+                     <p>Pemahaman struktur HTML untuk pemula.</p>
+                     <a href="#" class="btn btn-sm btn-primary">Baca</a>
+                  </div>
+               </div>
+            </div>
+            <div class="col-md-4">
+               <div class="card shadow h-100">
+                  <div class="card-body">
+                     <h5>Pengenalan CSS</h5>
+                     <p>Bagaimana CSS membuat web lebih menarik.</p>
+                     <a href="#" class="btn btn-sm btn-primary">Baca</a>
+                  </div>
+               </div>
+            </div>
+            <div class="col-md-4">
+               <div class="card shadow h-100">
+                  <div class="card-body">
+                     <h5>JavaScript Interaktif</h5>
+                     <p>Menambahkan interaksi pada website.</p>
+                     <a href="#" class="btn btn-sm btn-primary">Baca</a>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <!-- Hubungi Saya -->
+   <section id="hubungi-saya" class="my-5">
+      <div class="container" data-aos="fade-up">
+         <h3 class="mb-4 text-center">Hubungi Saya</h3>
+         <div class="row justify-content-center g-4">
+            <!-- WhatsApp -->
+            <div class="col-md-5 text-center">
+               <div class="card shadow rounded-4 p-4">
+                  <h5 class="mb-3">Ngobrol langsung?</h5>
+                  <p>Klik tombol di bawah untuk menghubungi via WhatsApp</p>
+                  <a href="https://wa.me/6285604759935" target="_blank" class="btn btn-success btn-lg">
+                     <i class="bi bi-whatsapp"></i> Chat via WhatsApp
+                  </a>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <!-- Footer -->
+   <footer class="bg-dark text-white mt-5">
+      <div class="container text-center p-3">
+         <p class="mb-1">Dibuat oleh <b>Muhammad Alfa Kenza Haqiqi</b></p>
+         <div>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-github"></i></a>
+         </div>
+      </div>
+   </footer>
+
+   <!-- Bootstrap JS -->
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+   <!-- AOS JS -->
+   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+   <!-- Typing Effect & Navbar Scroll -->
+   <script>
+       AOS.init();
+
+       const texts = ["Web Developer", "Cyber Security Enthusiast", "Pelajar RPL"];
+       let i = 0, j = 0;
+       const typing = document.getElementById("typing");
+
+       function type() {
+           if (j < texts[i].length) {
+               typing.innerHTML += texts[i].charAt(j);
+               j++;
+               setTimeout(type, 100);
+           } else {
+               setTimeout(erase, 2000);
+           }
+       }
+
+       function erase() {
+           if (j > 0) {
+               typing.innerHTML = texts[i].substring(0, j - 1);
+               j--;
+               setTimeout(erase, 50);
+           } else {
+               i = (i + 1) % texts.length;
+               setTimeout(type, 200);
+           }
+       }
+
+       const navbar = document.querySelector('.custom-navbar');
+       window.addEventListener('scroll', () => {
+           if (window.scrollY > 50) {
+               navbar.classList.add('scrolled');
+           } else {
+               navbar.classList.remove('scrolled');
+           }
+       });
+
+       type();
+   </script>
+</body>
+</html>
