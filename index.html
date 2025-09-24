@@ -17,75 +17,90 @@
 
    <!-- Custom CSS -->
    <style>
-       body {
-           scroll-behavior: smooth;
-           background: linear-gradient(135deg, #f8f9fa, #eef2f7);
-       }
+      body {
+         scroll-behavior: smooth;
+         background: linear-gradient(135deg, #f8f9fa, #eef2f7);
+      }
 
-       /* Navbar Glass Effect */
-       .custom-navbar {
-           position: sticky;
-           top: 0;
-           z-index: 1000;
-           background: rgba(255, 255, 255, 0.6) !important;
-           backdrop-filter: blur(12px);
-           transition: all 0.4s ease-in-out;
-       }
+      /* Navbar Glass Effect */
+      .custom-navbar {
+         position: sticky;
+         top: 0;
+         z-index: 1000;
+         background: rgba(255, 255, 255, 0.6) !important;
+         backdrop-filter: blur(12px);
+         transition: all 0.4s ease-in-out;
+      }
 
-       .custom-navbar.scrolled {
-           background: rgba(255, 255, 255, 0.95) !important;
-           box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-       }
+      .custom-navbar.scrolled {
+         background: rgba(255, 255, 255, 0.95) !important;
+         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
 
-       /* Link Navbar */
-       .nav-link {
-           position: relative;
-           margin: 0 8px;
-           font-weight: 500;
-           color: #333 !important;
-       }
+      /* Link Navbar */
+      .nav-link {
+         position: relative;
+         margin: 0 8px;
+         font-weight: 500;
+         color: #333 !important;
+      }
 
-       /* Underline animation */
-       .nav-link::after {
-           content: "";
-           position: absolute;
-           width: 0;
-           height: 2px;
-           left: 0;
-           bottom: -4px;
-           background: #0d6efd;
-           transition: 0.3s;
-       }
+      /* Underline animation */
+      .nav-link::after {
+         content: "";
+         position: absolute;
+         width: 0;
+         height: 2px;
+         left: 0;
+         bottom: -4px;
+         background: #0d6efd;
+         transition: 0.3s;
+      }
 
-       .nav-link:hover::after,
-       .nav-link.active::after {
-           width: 100%;
-       }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+         width: 100%;
+      }
 
-       /* Active Link Color */
-       .nav-link.active {
-           color: #0d6efd !important;
-       }
+      /* Active Link Color */
+      .nav-link.active {
+         color: #0d6efd !important;
+      }
 
-       /* Artikel hover */
-       .card:hover {
-           transform: translateY(-5px);
-           transition: 0.3s;
-       }
+      /* Card Artikel Hover */
+      .card-article {
+         transition: all 0.4s ease;
+         border: none;
+         overflow: hidden;
+         border-radius: 1.2rem;
+      }
 
-       /* Footer */
-       footer a {
-           color: white;
-           margin: 0 8px;
-           text-decoration: none;
-           font-size: 1.3rem;
-       }
+      .card-article:hover {
+         transform: translateY(-8px);
+         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+      }
 
-       footer a:hover {
-           color: #0d6efd;
-           transform: scale(1.2);
-           transition: 0.3s;
-       }
+      .card-article img {
+         transition: transform 0.5s ease;
+      }
+
+      .card-article:hover img {
+         transform: scale(1.08);
+      }
+
+      /* Footer */
+      footer a {
+         color: white;
+         margin: 0 8px;
+         text-decoration: none;
+         font-size: 1.3rem;
+      }
+
+      footer a:hover {
+         color: #0d6efd;
+         transform: scale(1.2);
+         transition: 0.3s;
+      }
    </style>
 </head>
 
@@ -94,8 +109,7 @@
    <nav class="navbar navbar-expand-lg shadow-sm custom-navbar">
       <div class="container">
          <a class="navbar-brand fw-bold fs-4 text-primary" href="#">@Aletra</a>
-         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent">
+         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
             <span class="navbar-toggler-icon"></span>
          </button>
          <div class="collapse navbar-collapse" id="navbarSupportedContent">
@@ -183,33 +197,35 @@
    <!-- Artikel -->
    <section id="artikel" class="my-5">
       <div class="container" data-aos="zoom-in">
-         <h3 class="mb-4 text-center">Artikel</h3>
+         <h3 class="mb-4 text-center fw-bold">Artikel</h3>
          <div class="row g-4">
             <div class="col-md-4">
-               <div class="card shadow h-100">
-                  <div class="card-body">
-                     <img src="img_chania.jpg" alt="">
-                     <h5>Belajar HTML Dasar</h5>
-                     <p>Pemahaman struktur HTML untuk pemula.</p>
-                     <a href="#" class="btn btn-sm btn-primary">Baca</a>
+               <div class="card card-article shadow h-100">
+                  <img src="img_chania.jpg" class="card-img-top" alt="Belajar HTML">
+                  <div class="card-body text-center">
+                     <h5 class="fw-semibold">Belajar HTML Dasar</h5>
+                     <p class="text-muted">Pemahaman struktur HTML untuk pemula.</p>
+                     <a href="#" class="btn btn-primary w-100">Baca</a>
                   </div>
                </div>
             </div>
             <div class="col-md-4">
-               <div class="card shadow h-100">
-                  <div class="card-body">
-                     <h5>Pengenalan CSS</h5>
-                     <p>Bagaimana CSS membuat web lebih menarik.</p>
-                     <a href="#" class="btn btn-sm btn-primary">Baca</a>
+               <div class="card card-article shadow h-100">
+                  <img src="img_chania.jpg" class="card-img-top" alt="Pengenalan CSS">
+                  <div class="card-body text-center">
+                     <h5 class="fw-semibold">Pengenalan CSS</h5>
+                     <p class="text-muted">Bagaimana CSS membuat web lebih menarik.</p>
+                     <a href="#" class="btn btn-primary w-100">Baca</a>
                   </div>
                </div>
             </div>
             <div class="col-md-4">
-               <div class="card shadow h-100">
-                  <div class="card-body">
-                     <h5>JavaScript Interaktif</h5>
-                     <p>Menambahkan interaksi pada website.</p>
-                     <a href="#" class="btn btn-sm btn-primary">Baca</a>
+               <div class="card card-article shadow h-100">
+                  <img src="img_chania.jpg" class="card-img-top" alt="JavaScript Interaktif">
+                  <div class="card-body text-center">
+                     <h5 class="fw-semibold">JavaScript Interaktif</h5>
+                     <p class="text-muted">Menambahkan interaksi pada website.</p>
+                     <a href="#" class="btn btn-primary w-100">Baca</a>
                   </div>
                </div>
             </div>
@@ -222,7 +238,6 @@
       <div class="container" data-aos="fade-up">
          <h3 class="mb-4 text-center">Hubungi Saya</h3>
          <div class="row justify-content-center g-4">
-            <!-- WhatsApp -->
             <div class="col-md-5 text-center">
                <div class="card shadow rounded-4 p-4">
                   <h5 class="mb-3">Ngobrol langsung?</h5>
@@ -253,43 +268,43 @@
 
    <!-- Typing Effect & Navbar Scroll -->
    <script>
-       AOS.init();
+      AOS.init();
 
-       const texts = ["Web Developer", "Cyber Security Enthusiast", "Pelajar RPL"];
-       let i = 0, j = 0;
-       const typing = document.getElementById("typing");
+      const texts = ["Web Developer", "Cyber Security Enthusiast", "Pelajar RPL"];
+      let i = 0, j = 0;
+      const typing = document.getElementById("typing");
 
-       function type() {
-           if (j < texts[i].length) {
-               typing.innerHTML += texts[i].charAt(j);
-               j++;
-               setTimeout(type, 100);
-           } else {
-               setTimeout(erase, 2000);
-           }
-       }
+      function type() {
+         if (j < texts[i].length) {
+            typing.innerHTML += texts[i].charAt(j);
+            j++;
+            setTimeout(type, 100);
+         } else {
+            setTimeout(erase, 2000);
+         }
+      }
 
-       function erase() {
-           if (j > 0) {
-               typing.innerHTML = texts[i].substring(0, j - 1);
-               j--;
-               setTimeout(erase, 50);
-           } else {
-               i = (i + 1) % texts.length;
-               setTimeout(type, 200);
-           }
-       }
+      function erase() {
+         if (j > 0) {
+            typing.innerHTML = texts[i].substring(0, j - 1);
+            j--;
+            setTimeout(erase, 50);
+         } else {
+            i = (i + 1) % texts.length;
+            setTimeout(type, 200);
+         }
+      }
 
-       const navbar = document.querySelector('.custom-navbar');
-       window.addEventListener('scroll', () => {
-           if (window.scrollY > 50) {
-               navbar.classList.add('scrolled');
-           } else {
-               navbar.classList.remove('scrolled');
-           }
-       });
+      const navbar = document.querySelector('.custom-navbar');
+      window.addEventListener('scroll', () => {
+         if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+         } else {
+            navbar.classList.remove('scrolled');
+         }
+      });
 
-       type();
+      type();
    </script>
 </body>
 </html>
